@@ -1,12 +1,13 @@
 "use client";
 
 import { useState } from "react";
-import { ChevronDown, ExternalLink } from "lucide-react";
+
+const REGISTRATION_URL = "https://nestuge.com/salesmasterclass";
 
 interface FaqItem {
   question: string;
   answer: string;
-  hasRegistrationLink?: boolean;
+  hasRegisterButton?: boolean;
 }
 
 const FAQ_ITEMS: FaqItem[] = [
@@ -36,13 +37,14 @@ const FAQ_ITEMS: FaqItem[] = [
   },
   {
     question: "6. How much does registration cost?",
-    answer: "The registration fee is ₦10,000 for the two-hour session.",
+    answer:
+      "The registration fee is ₦10,000 (approximately $7.50 USD for participants outside Nigeria) for the two-hour session.",
   },
   {
     question: "7. How do I register?",
     answer:
-      "Visit https://nestuge.com/salesmasterclass, complete the registration process and reserve your seat.",
-    hasRegistrationLink: true,
+      "Click the button below or any Reserve Your Seat button on this page to complete your registration and secure your slot.",
+    hasRegisterButton: true,
   },
   {
     question: "8. Can I attend from outside Nigeria?",
@@ -82,40 +84,39 @@ export default function SalesMasterclassFaq() {
                 {item.question}
               </span>
               <span
-                className={`w-8 h-8 rounded-full flex items-center justify-center shrink-0 transition-all duration-200 ${
+                aria-hidden="true"
+                className={`w-8 h-8 rounded-full flex items-center justify-center shrink-0 text-lg font-bold leading-none transition-all duration-200 ${
                   isOpen
-                    ? "bg-electric-blue text-white rotate-180"
+                    ? "bg-electric-blue text-white"
                     : "bg-blue-50 text-electric-blue"
                 }`}
               >
-                <ChevronDown size={18} strokeWidth={2.5} />
+                {isOpen ? "−" : "+"}
               </span>
             </button>
 
             <div
               id={`faq-panel-${idx}`}
               className={`grid transition-all duration-200 ease-out ${
-                isOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
+                isOpen
+                  ? "grid-rows-[1fr] opacity-100"
+                  : "grid-rows-[0fr] opacity-0"
               }`}
             >
               <div className="overflow-hidden">
-                <div className="px-5 sm:px-7 pb-6 pt-1 text-sm sm:text-base text-gray-700 leading-relaxed border-t border-gray-100">
-                  {item.hasRegistrationLink ? (
-                    <p>
-                      Visit{" "}
+                <div className="px-5 sm:px-7 pb-6 pt-3 text-sm sm:text-base text-gray-700 leading-relaxed border-t border-gray-100 space-y-4">
+                  <p>{item.answer}</p>
+                  {item.hasRegisterButton && (
+                    <div>
                       <a
-                        href="https://nestuge.com/salesmasterclass"
+                        href={REGISTRATION_URL}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1 font-bold text-electric-blue hover:text-magenta-600 underline underline-offset-2 break-all"
+                        className="inline-flex items-center justify-center bg-gradient-to-r from-[#ff1675] to-[#d81159] hover:from-[#e0005e] hover:to-[#b80c4b] text-white font-extrabold text-sm px-6 py-2.5 rounded-full shadow-sm transition-all hover:-translate-y-0.5"
                       >
-                        https://nestuge.com/salesmasterclass
-                        <ExternalLink size={14} className="shrink-0" />
+                        Reserve Your Seat
                       </a>
-                      , complete the registration process and reserve your seat.
-                    </p>
-                  ) : (
-                    <p>{item.answer}</p>
+                    </div>
                   )}
                 </div>
               </div>
