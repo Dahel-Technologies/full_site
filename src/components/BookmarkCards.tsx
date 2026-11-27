@@ -1,7 +1,7 @@
 "use client";
 import React from 'react';
 import Link from 'next/link';
-import { ArrowRight, BookOpen, User, Play, Building2, Globe, Laptop } from 'lucide-react';
+import { ArrowRight, BookOpen, User, Play, Building2, Globe, Laptop, TrendingUp } from 'lucide-react';
 
 export default function BookmarkCards() {
   const cards = [
@@ -64,6 +64,16 @@ export default function BookmarkCards() {
       img: "https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=800&q=80",
       color: "from-amber-600 to-orange-400",
       flagColor: "bg-orange-500"
+    },
+    {
+      title: "Sales MasterClass",
+      desc: "A practical two-hour live masterclass by KB Matrix × Dahel Technologies on how to sell, build confidence in sales, and get hired into sales roles.",
+      link: "/salesmasterclass",
+      cta: "Reserve Your Seat",
+      icon: <TrendingUp size={20} />,
+      img: "https://images.unsplash.com/photo-1556761175-b413da4baf72?w=800&q=80",
+      color: "from-rose-600 to-red-500",
+      flagColor: "bg-rose-600"
     }
   ];
 
