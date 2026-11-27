@@ -73,7 +73,7 @@ const CURRICULUM_MODULES = [
   {
     number: "02",
     title: "How to Sell",
-    img: "https://images.unsplash.com/photo-1556761175-5973dc0f32d7?w=800&q=80&auto=format&fit=crop",
+    img: "https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?w=800&q=80&auto=format&fit=crop",
     imgAlt: "Business leaders building trust in a client conversation",
     points: [
       "Understanding customer needs and identifying opportunities.",
@@ -144,7 +144,7 @@ const AUDIENCE_GROUPS = [
     title: "Young Professionals and Graduates",
     description:
       "People interested in developing commercially valuable skills and exploring opportunities in the business world.",
-    img: "https://images.unsplash.com/photo-1523050854058-8df90110c9f1?w=800&q=80&auto=format&fit=crop",
+    img: "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=800&q=80&auto=format&fit=crop",
     imgAlt: "Graduates and young professionals advancing their careers",
   },
 ];
