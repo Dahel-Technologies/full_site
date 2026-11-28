@@ -11,6 +11,13 @@ export default function Navbar() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const pathname = usePathname();
 
+  if (
+    pathname === "/salesmasterclass" ||
+    pathname?.startsWith("/salesmasterclass/")
+  ) {
+    return null;
+  }
+
   return (
     <nav className="sticky top-0 z-50 w-full bg-white/95 backdrop-blur-md border-b border-gray-100 transition-all">
       <div className="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
