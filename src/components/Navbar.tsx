@@ -15,7 +15,45 @@ export default function Navbar() {
     pathname === "/salesmasterclass" ||
     pathname?.startsWith("/salesmasterclass/")
   ) {
-    return null;
+    return (
+      <nav className="sticky top-0 z-50 w-full bg-white/95 backdrop-blur-md border-b border-gray-100 transition-all">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 h-18 sm:h-20 flex items-center justify-between">
+          {/* TOP LEFT: Dahel Technologies Logo -> Home */}
+          <Link
+            href="/"
+            className="flex items-center transition-transform duration-200 hover:scale-105"
+            aria-label="Dahel Technologies Home"
+          >
+            <Image
+              src="/DahelTechnologies_logo.png"
+              alt="Dahel Technologies"
+              width={160}
+              height={60}
+              className="w-auto h-11 sm:h-12 object-contain mix-blend-multiply"
+              priority
+            />
+          </Link>
+
+          {/* TOP RIGHT: KB Matrix Logo -> https://kbmatrix.co.uk/ */}
+          <a
+            href="https://kbmatrix.co.uk/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex items-center transition-transform duration-200 hover:scale-105"
+            aria-label="Visit KB Matrix website"
+          >
+            <Image
+              src="/kbmatrix_logo.png"
+              alt="KB Matrix"
+              width={812}
+              height={700}
+              className="w-auto h-11 sm:h-14 object-contain"
+              priority
+            />
+          </a>
+        </div>
+      </nav>
+    );
   }
 
   return (
